@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">
+  <rect width="300" height="200" fill="#f8f9fa" />
+  <path d="M90 60 L120 40 L135 60 L165 60 L180 40 L210 60 L195 80 L195 160 L105 160 L105 80 Z" fill="#20c997" />
+  <circle cx="150" cy="105" r="22" fill="#ffffff" opacity="0.6" />
+  <text x="150" y="35" text-anchor="middle" font-size="18" font-family="Arial" fill="#212529">
+    T-Shirt
+  </text>
+</svg>

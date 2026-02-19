@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Admin Categories - QuickCart{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Manage Categories</h1>
+  <a href="{{ url_for('admin_create_category') }}" class="btn btn-primary">Add Category</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for category in categories %}
+      <tr>
+        <td>{{ category.id }}</td>
+        <td>{{ category.name }}</td>
+        <td>{{ category.description or '-' }}</td>
+        <td class="text-end">
+          <a href="{{ url_for('admin_edit_category', category_id=category.id) }}" class="btn btn-sm btn-outline-secondary me-1">Edit</a>
+          <form method="post" action="{{ url_for('admin_delete_category', category_id=category.id) }}" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger delete-confirm-btn">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4" class="text-center text-muted">No categories available.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

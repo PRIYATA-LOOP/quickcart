@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - QuickCart{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Welcome, {{ user.username }}!</h1>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5">Profile Overview</h2>
+        <p class="mb-1"><strong>Username:</strong> {{ user.username }}</p>
+        <p class="mb-1"><strong>Email:</strong> {{ user.email }}</p>
+        <p class="mb-0"><strong>Member since:</strong> {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+        <a href="{{ url_for('profile') }}" class="btn btn-outline-primary btn-sm mt-3">Edit Profile</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5">Quick Actions</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2"><a href="{{ url_for('products') }}">Browse products</a></li>
+          <li class="mb-2"><a href="{{ url_for('cart') }}">View your cart</a></li>
+          {% if user.role == 'admin' %}
+          <li class="mb-2"><a href="{{ url_for('admin_dashboard') }}">Go to admin dashboard</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

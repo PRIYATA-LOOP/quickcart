@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - QuickCart{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5 mb-4 mb-md-0">
+    {% if product.image_url %}
+    <img src="{{ product.image_url }}" class="img-fluid rounded shadow-sm" alt="{{ product.name }}">
+    {% else %}
+    <img src="{{ url_for('static', filename='img/product-placeholder.svg') }}" class="img-fluid rounded shadow-sm" alt="{{ product.name }}">
+    {% endif %}
+  </div>
+  <div class="col-md-7">
+    <h1 class="h3 mb-2">{{ product.name }}</h1>
+    <p class="text-muted mb-2">
+      Category: {{ product.category.name if product.category else 'Uncategorized' }}
+    </p>
+    <p class="h4 text-primary mb-3">${{ '%.2f'|format(product.price) }}</p>
+    <p class="mb-4">{{ product.description }}</p>
+    <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}" class="d-flex align-items-center gap-2 mb-3">
+      <button type="submit" class="btn btn-primary btn-lg">Add to Cart</button>
+    </form>
+    <a href="{{ url_for('products') }}" class="btn btn-outline-secondary btn-sm">Back to Products</a>
+  </div>
+</div>
+{% endblock %}
+
